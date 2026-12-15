@@ -971,6 +971,18 @@ if(EXPAT_BUILD_TOOLS AND NOT MSVC)
 endif()
 
 #
+# xmlwf test "tests/test_xmlwf.py"
+#
+if(EXPAT_BUILD_TOOLS AND NOT MSVC)
+    add_test(
+        NAME
+            xmlwf-tests
+        COMMAND
+            env PATH=${CMAKE_CURRENT_BINARY_DIR}/xmlwf:$ENV{PATH} python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_xmlwf.py
+    )
+endif()
+
+#
 # Documentation
 #
 configure_file(Changes changelog COPYONLY)
